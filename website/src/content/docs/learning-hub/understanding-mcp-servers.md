@@ -207,6 +207,7 @@ Some MCP servers require authentication to connect to protected resources. GitHu
 
 - **OAuth**: MCP servers can use the OAuth flow to authenticate with external services. The CLI handles the browser redirect and token storage automatically. This also works when running in ACP (Agent Coordination Protocol) mode.
 - **`client_credentials` grant type**: For fully headless environments where no browser is available and no user interaction is possible (such as server-to-server automation or CI pipelines), MCP servers can authenticate using the OAuth `client_credentials` grant type. This enables machine-to-machine authentication without any browser redirect or device code prompt.
+- **`oauthScopes`**: For remote MCP servers, set `oauthScopes` to request specific OAuth scopes during sign-in. You don't need to set `oauthClientId` alongside it.
 - **Device code flow (RFC 8628)**: When the CLI runs in a **headless or CI environment** where a browser redirect is not possible, it automatically falls back to the device code flow. You'll see a URL and a code to enter on another device to complete authentication.
 - **`oauthScopes`**: For remote MCP servers, set `oauthScopes` to request specific OAuth scopes. You don't need to also set an `oauthClientId`.
 - **`/mcp auth`**: If a token expires or you need to switch accounts, run `/mcp auth` inside a session. This opens the re-authentication UI for any OAuth-enabled MCP server and supports account switching. You can re-authenticate without restarting the session.
