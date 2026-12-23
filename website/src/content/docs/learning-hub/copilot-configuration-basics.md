@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-12-22
+lastUpdated: 2026-12-23
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -519,6 +519,8 @@ copilot --name "auth-refactor"          # start a session with a given name
 copilot --resume="auth-refactor"        # resume that session by name
 ```
 
+To reopen all the local sessions you had loaded when you last quit in the current folder, run `copilot --resume-all` (v1.0.130 or later).
+
 The `/session delete` command removes sessions you no longer need:
 
 ```
@@ -961,7 +963,17 @@ When a plugin and a standalone MCP server connect to the same endpoint, the CLI 
 
 ### Assisted Permissions Guidance
 
-Assisted Permissions are available without enabling experimental mode. In Assisted permission mode, the `assistedApprovalInstructions` setting lets you supply your own guidance to the permission judge, so confirmation decisions reflect your team's norms (for example, which commands are always safe to run). In plan mode, Assisted Permissions asks before actions such as creating a Git branch or installing packages, rather than approving them before you approve the plan. In autopilot, you can ask in a later chat message to retry an automatically denied action once; the retry still goes through permission review.
+Assisted Permissions are available without enabling experimental mode. In Assisted permission mode, the `assistedApprovalInstructions` setting lets you supply your own guidance to the permission judge, so confirmation decisions reflect your team's norms (for example, which commands are always safe to run). In plan mode, Assisted Permissions asks before actions such as creating a Git branch or installing packages, rather than approving them before you approve the plan. In autopilot, you can ask in a later chat message to retry an automatically denied action once; the retry still goes through permission review. A one-time approval covers only that request, so a repeated request is reviewed again; session approvals continue to apply.
+
+### Lower-Cost Requests in Prompt Mode
+
+For non-urgent scripted runs, add `--service-tier flex` to a prompt-mode (`-p`) command to use lower-cost requests on supported models (v1.0.130 or later):
+
+```bash
+copilot -p "Summarize the open TODOs in this repo" --service-tier flex
+```
+
+A timeout and an optional fallback to the standard tier are configurable.
 
 ### Transcript Views and Session Resume
 
