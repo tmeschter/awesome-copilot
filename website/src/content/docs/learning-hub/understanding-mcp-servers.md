@@ -3,7 +3,7 @@ title: 'Understanding MCP Servers'
 description: 'Learn how Model Context Protocol servers extend GitHub Copilot with access to external tools, databases, and APIs.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-12-22
+lastUpdated: 2026-12-26
 estimatedReadingTime: '8 minutes'
 tags:
   - mcp
@@ -213,6 +213,7 @@ Some MCP servers require authentication to connect to protected resources. GitHu
 - **`auth.redirectPath`**: If a remote server's OAuth app requires a specific callback path, set `auth.redirectPath` in that server's configuration.
 - **`/mcp auth`**: If a token expires or you need to switch accounts, run `/mcp auth` inside a session. This opens the re-authentication UI for any OAuth-enabled MCP server and supports account switching. You can re-authenticate without restarting the session.
 - **Microsoft Entra ID (Azure AD)**: MCP servers that authenticate via Microsoft Entra ID are fully supported. Once you complete the initial login, the CLI caches the authentication and **will not show the consent screen on subsequent connections** — you authenticate once per session rather than every time the server reconnects.
+- **Built-in GitHub MCP server token**: Set the `COPILOT_GITHUB_MCP_TOKEN` environment variable to authenticate the built-in GitHub MCP server separately from Copilot requests (v1.0.130 or later).
 - **API keys via environment variables**: Pass secrets through the `env` field in the MCP server configuration (see examples above). Never hardcode credentials in `.mcp.json`.
 - **`${input:variableName}` prompts**: VS Code will prompt for these values at runtime, keeping secrets out of committed files.
 
