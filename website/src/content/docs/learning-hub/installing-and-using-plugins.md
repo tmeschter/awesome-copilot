@@ -3,7 +3,7 @@ title: 'Installing and Using Plugins'
 description: 'Learn how to find, install, and manage plugins that extend GitHub Copilot CLI with reusable agents, skills, hooks, and integrations.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-22
 relatedArticles:
   - ./building-custom-agents.md
   - ./creating-effective-skills.md
@@ -338,6 +338,8 @@ copilot plugin install /path/to/openspec-plugin
 ```
 
 The CLI reads the manifest, discovers the bundled agents, skills, and MCP server configuration, and integrates them the same way it handles native Copilot plugins.
+
+Copilot CLI also supports **Agent Plugins 1.1** (v1.0.128 or later), which includes portable hooks and skills, plus MCP profiles and extensions.
 
 ### `mcp.json` Configuration
 
